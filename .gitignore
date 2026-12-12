@@ -1,0 +1,18 @@
+# ADNI data and anything derived from it must never be committed (ADNI Data Use Agreement)
+adni/
+genomic/
+p2/v1/
+p2/v2/
+p2/p1*/
+*.h5ad
+*.bed
+*.bim
+*.fam
+*.csv
+*.npz
+*.json
+!requirements.txt
+# python
+__pycache__/
+*.pyc
+.venv/
