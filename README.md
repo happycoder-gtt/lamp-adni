@@ -1,6 +1,6 @@
-# LAMP: Möbius lattice pooling of modality-subset experts for Alzheimer's diagnosis with missing modalities
+# LAMP: lattice pooling of modality-subset experts for Alzheimer's disease diagnosis with missing modalities
 
-Code for the paper *Diagnosing Alzheimer's disease with missing modalities using a Möbius lattice of modality-subset experts: a case study on ADNI* (submitted to FJCAI 2027).
+Code for the paper *LAMP: Lattice Pooling of Modality-Subset Experts for Alzheimer's Disease Diagnosis with Missing Modalities* (submitted to FJCAI 2027).
 
 LAMP trains one probabilistic expert for every non-empty subset of modalities and combines the experts that are available for a patient by a log-linear pool around a demographic prior. The pool weights are learned by one convex fit. An absent modality simply removes every expert that uses it, so no imputation or missing-modality embedding is needed.
 
@@ -86,6 +86,9 @@ All models except the MLP baseline run on CPU. LAMP takes about 50 s per fold on
 | Table II, III, IV | `lattice_full_eval.py --part cv / p3 / phase` | printed + CSV |
 | Label-free identity (Corollary) | `pool_dose_eval.py --part identity` | printed + CSV |
 | Negative results (Table V) | `pool_eval.py`, `pool_robust_eval.py`, `pool_dose_eval.py --part dose` | printed + CSV |
+| Added baselines and ablations (modality-dropout GBDT, reduced-feature models, pattern submodels, prior without the mask, lambda sensitivity, divergence bound under shift) | `review_runs.py --p3` (needs the cache of `pool_lattice_full.py`), then `review_eval.py --part cv|weights|identity|p3|phase` | `p2/v2/pool/review/` |
+| Latent Gaussian PoE baseline (our implementation, numpy + autograd) | `gpoe_np.py --tune`, then `gpoe_np.py --seeds 0 1 2 --p3`; evaluated by `review_eval.py --cmp "latent Gaussian PoE"` | `p2/v2/pool/gpoe/` |
+| Second-round analyses: unconstrained stacking, hippocampus-dependent masking, cross-fitted temperature scaling of every model, oracle prior adjustment on ADNI3 | `review2_runs.py --p3h`, then `review2_eval.py --part ts|stack|p3h|oracle` | `p2/v2/pool/review2/` |
 
 Every script can be resumed after an interruption: finished (seed, fold) tasks are skipped. All evaluation scripts print aggregate numbers only.
 
@@ -106,7 +109,7 @@ The paper is under double-blind review at FJCAI 2027. Until it is published, ple
 
 ```bibtex
 @misc{lamp_adni_2026,
-  title  = {{LAMP}: M\"obius lattice pooling of modality-subset experts for {A}lzheimer's disease diagnosis with missing modalities},
+  title  = {{LAMP}: Lattice pooling of modality-subset experts for {A}lzheimer's disease diagnosis with missing modalities},
   author = {{The LAMP-ADNI authors}},
   year   = {2026},
   note   = {Code repository}
